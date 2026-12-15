@@ -73,9 +73,17 @@ function modelView(canvas,n,area,id,room=null){
  renderer.shadowMap.type=T.PCFSoftShadowMap
  renderer.shadowMap.autoUpdate=false
  let dead=false,frame=0,drag=null,angle=0,tilt=0,zoom=1
- const loader=new T.TextureLoader()
+ const manager=new T.LoadingManager()
+ const loader=new T.TextureLoader(manager)
+ canvas.style.opacity='0'
+ canvas.style.transition='opacity .22s'
+ const pending=document.createElement('span')
+ pending.textContent='3D model yuklanmoqda…'
+ pending.style.cssText='position:absolute;inset:0;display:grid;place-items:center;color:#665849;pointer-events:none'
+ canvas.parentNode.append(pending)
+ manager.onLoad=()=>{if(dead)return;pending.remove();invalidate();canvas.style.opacity='1'}
  const maps=['images/mat0.jpg','images/mat1.jpg','images/mat2.jpg','images/mat3.jpg','images/mat4.jpg'].map(url=>{
-   const tex=loader.load(url,()=>{if(!dead)invalidate()})
+   const tex=loader.load(url)
    tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());return tex
  })
  const {group,views,w,d}=buildHome(id,n,area,plan,maps)
