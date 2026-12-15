@@ -46,3 +46,5 @@
 #catalogue .rotation button{min-width:44px}
 @media(max-width:1000px){#catalogue .inside{grid-template-columns:1fr}}
 @media(max-width:600px){#catalogue .inside .thumb img{width:clamp(40px,14vw,65px);height:46px}#catalogue .inside [data-mode]{padding:10px}}
+
+#catalogue .stage.roomshot{width:min(100%,84dvh);aspect-ratio:4/3}#catalogue .stage:not(.roomshot){aspect-ratio:1.22;max-height:66dvh}#catalogue .roomshot canvas{opacity:1}#catalogue .stage canvas{position:absolute;inset:0}
