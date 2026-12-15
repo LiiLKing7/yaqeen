@@ -36,3 +36,13 @@
 @media(max-width:600px){#catalogue .grid{grid-template-columns:1fr}#catalogue button,#catalogue select{font-size:13px;padding:10px 12px}#catalogue .panel{padding:18px}#catalogue .stage{aspect-ratio:1.12}#catalogue .wrap{margin-top:20px}#catalogue .inside{gap:4px}}
 
 #catalogue .stage{max-height:60dvh;width:100%}
+#catalogue .stage.roomshot{width:min(100%,63dvh);aspect-ratio:1;max-height:none;margin-inline:auto}
+#catalogue .roomshot canvas{position:absolute;inset:0;opacity:0}
+#catalogue .roomshot canvas:active{cursor:grabbing}
+#catalogue .inside>div:first-child{min-width:0}
+#catalogue .inside .controls,#catalogue #tools p{justify-content:center;text-align:center}
+#catalogue .inside{grid-template-columns:1.4fr 1fr;max-width:1240px}
+#catalogue .inside .thumb{padding:0}
+#catalogue .rotation button{min-width:44px}
+@media(max-width:1000px){#catalogue .inside{grid-template-columns:1fr}}
+@media(max-width:600px){#catalogue .inside .thumb img{width:clamp(40px,14vw,65px);height:46px}#catalogue .inside [data-mode]{padding:10px}}
